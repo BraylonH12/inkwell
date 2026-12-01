@@ -42,8 +42,8 @@ router.get("/posts", async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
 
-  // server/src/routes/post.routes.js — AFTER (fixed)
 router.delete("/posts/:id", requireAuth, async (req, res, next) => {
   try {
     const post = await PostService.getById(req.params.id);
@@ -58,8 +58,6 @@ router.delete("/posts/:id", requireAuth, async (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
-
 });
 
 export default router;

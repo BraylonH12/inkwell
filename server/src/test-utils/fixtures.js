@@ -8,8 +8,7 @@ email,
 password = "correcthorse",
 } = {}) {
 userCounter += 1;
-const resolvedEmail = email ?? `test-user-${userCounter}@ex
-ample.com`;
+const resolvedEmail = email ?? `test-user-${userCounter}@example.com`;
 const passwordHash = await bcrypt.hash(password, 4); // lowcost factor: tests don't need production security
 return prisma.user.create({
 data: {
