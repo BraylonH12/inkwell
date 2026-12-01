@@ -10,7 +10,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/braylonh12/inkwell-server:6ba6c2dc8534c154721debaf2cb9f88c71bdf0fa
+      url: ghcr.io/braylonh12/inkwell-server:97e0f0e12b8af202c8eb6cfe645065e01479c994
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
@@ -32,7 +32,7 @@ services:
     runtime: image
     plan: free
     image:
-      url: ghcr.io/braylonh12/inkwell-server:6ba6c2dc8534c154721debaf2cb9f88c71bdf0fa
+      url: ghcr.io/braylonh12/inkwell-server:97e0f0e12b8af202c8eb6cfe645065e01479c994
       creds:
         fromRegistryCreds:
           name: ghcr-read-packages
