@@ -11,7 +11,7 @@ gh | 3 | Backlog | | See use-cases.md |
 | US-04 | As a reader, I want to browse a public feed... | Hi
 gh | 3 | Backlog | | See use-cases.md |
 | US-05 | As a reader, I want to comment on a post... | Mediu
-m | 3 | Backlog | | See use-cases.md |
+m | 3 | Backlog   | | See use-cases.md |
 | US-06 | As a reader, I want to follow an author... | Medium
 | 3 | Backlog | | See use-cases.md |
 | US-07 | As an author, I want basic analytics... | Low | 5 |
