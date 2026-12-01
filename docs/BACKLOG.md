@@ -18,4 +18,4 @@ m | 3 | Backlog | | See use-cases.md |
 Backlog | | See use-cases.md |
 | US-08 | As a reader, I want to like a post, so that I can support authors. | Low | 2 | _Justification:_ 2 points because in theory, we should be able to add parameter onto post structure without complicated logic. |
 Backlog | See use-cases.md |
-| US-09 | As an author, I want to edit and delete my posts, so that I can make revisions to previous posts. | High | 5 | Backlog | _Justification:_ 5 points for being able to implement editting, deletion, and updating posts which previous ovveride data. | See use-cases.md |
+| US-09 | As an author, I want to edit and delete my posts, so that I can make revisions to previous posts. | High | 5 | Backlog | _Justification:_ 5 points for being able to implement editting, deletion, and updating posts which previous ovveride data. | See use-cases.md  |
