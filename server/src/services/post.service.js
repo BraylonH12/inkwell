@@ -25,8 +25,7 @@ export const PostService = {
  return post;
  },
 async listPublished({ page = 1, pageSize = 10 }) {
- const { posts, hasMore } = await PostRepository.findPubli
-shed({
+ const { posts, hasMore } = await PostRepository.findPublished({
  page,
  pageSize,
  });
