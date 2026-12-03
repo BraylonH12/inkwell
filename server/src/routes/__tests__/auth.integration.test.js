@@ -24,9 +24,10 @@ test("registration credentials can be used to log in", async () => {
 
   expect(registration.status).toBe(201);
   registered = true;
-  expect(registration.body.user).toEqual(
-    expect.objectContaining({ email, displayName: "Integration User" }),
-  );
+  expect(registration.body.user).toEqual({
+    id: expect.any(String),
+    displayName: "Integration User",
+  });
   expect(registration.body.accessToken).toEqual(expect.any(String));
 
   const login = await request(app)
