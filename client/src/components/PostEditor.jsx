@@ -1,7 +1,9 @@
 ﻿// client/src/components/PostEditor.jsx
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getToken, getUser } from "../lib/auth";
+import { getToken } from "../lib/auth";
+import { useAuth } from "../lib/auth-context";
 
 const STATES = { IDLE: "idle", EDITING: "editing", PUBLISHING: "publishing" };
 
@@ -10,6 +12,7 @@ export function PostEditor() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [errorMessage, setErrorMessage] = useState(null);
+  const { signOut } = useAuth();
   const navigate = useNavigate();
 
   async function handlePublish() {
@@ -23,8 +26,17 @@ export function PostEditor() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${getToken()}`,
         },
-        body: JSON.stringify({ title, body, authorId: getUser()?.id }),
+        // No authorId: since Lecture 15 the server takes the author from
+        // the verified token (requireAuth), never from the request body.
+        body: JSON.stringify({ title, body }),
       });
+
+      if (response.status === 401) {
+        // Lecture 22: the 15-minute access token (Lecture 6) has expired.
+        signOut();
+        navigate("/login");
+        return;
+      }
 
       if (!response.ok) {
         const { error } = await response.json();
@@ -42,7 +54,12 @@ export function PostEditor() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Write a new post</h1>
+      {/* h1 added: no page in the app has had one since Lecture 7's
+          Router rewrite dropped Lecture 1's placeholder — a real
+          accessibility violation the axe-core check below catches. */}
+      <h1 className="text-2xl font-bold text-gray-900 mb-6">
+        Write a new post
+      </h1>
       <form
         className="space-y-4"
         onSubmit={(e) => {
@@ -51,7 +68,10 @@ export function PostEditor() {
         }}
       >
         <div>
-          <label htmlFor="post-title" className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="post-title"
+            className="block text-sm font-medium text-gray-700"
+          >
             Title
           </label>
           <input
@@ -65,9 +85,11 @@ export function PostEditor() {
             aria-describedby={errorMessage ? "post-error" : undefined}
           />
         </div>
-
         <div>
-          <label htmlFor="post-body" className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="post-body"
+            className="block text-sm font-medium text-gray-700"
+          >
             Body
           </label>
           <textarea
@@ -81,19 +103,17 @@ export function PostEditor() {
             className="mt-1 block w-full rounded border-gray-300 shadow-sm"
           />
         </div>
-
         {errorMessage && (
           <p id="post-error" role="alert" className="text-sm text-red-600">
             {errorMessage}
           </p>
         )}
-
         <button
           type="submit"
           disabled={status === STATES.PUBLISHING}
           className="w-full md:w-auto min-h-[44px] rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-50"
         >
-          {status === STATES.PUBLISHING ? "Publishing…" : "Publish"}
+          {status === STATES.PUBLISHING ? "Publishing..." : "Publish"}
         </button>
       </form>
     </div>
